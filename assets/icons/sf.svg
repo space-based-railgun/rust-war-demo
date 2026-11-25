@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <!-- 实验蜘蛛：多足实验体 -->
+  <path d="M20,24 L10,14 L5,26" stroke="#3d434a" stroke-width="3" fill="none"/>
+  <path d="M19,28 L8,28 L5,40" stroke="#3d434a" stroke-width="3" fill="none"/>
+  <path d="M28,24 L38,14 L43,26" stroke="#3d434a" stroke-width="3" fill="none"/>
+  <path d="M29,28 L40,28 L43,40" stroke="#3d434a" stroke-width="3" fill="none"/>
+  <rect x="9" y="11" width="4" height="4" fill="#6fd729"/>
+  <rect x="35" y="11" width="4" height="4" fill="#6fd729"/>
+  <rect x="6" y="37" width="4" height="4" fill="#4a9e1c"/>
+  <rect x="38" y="37" width="4" height="4" fill="#4a9e1c"/>
+  <rect x="16" y="18" width="16" height="14" fill="#33383d" stroke="#14161a"/>
+  <rect x="16" y="18" width="16" height="3" fill="#4a5056"/>
+  <rect x="20" y="24" width="8" height="5" fill="#6fd729"/>
+  <rect x="17" y="20" width="3" height="2" fill="#14161a"/>
+</svg>

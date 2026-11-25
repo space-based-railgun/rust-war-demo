@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <!-- 机动炮塔：履带底座 + 旋转炮 -->
+  <rect x="6" y="36" width="36" height="8" fill="#2b3036" stroke="#14161a"/>
+  <rect x="6" y="36" width="36" height="3" fill="#4a5056"/>
+  <rect x="10" y="40" width="5" height="3" fill="#14161a"/>
+  <rect x="21" y="40" width="5" height="3" fill="#14161a"/>
+  <rect x="32" y="40" width="5" height="3" fill="#14161a"/>
+  <rect x="14" y="24" width="20" height="12" fill="#33383d" stroke="#14161a"/>
+  <rect x="14" y="24" width="20" height="3" fill="#4a5056"/>
+  <rect x="8" y="28" width="12" height="4" fill="#556066"/>
+  <rect x="4" y="27" width="4" height="4" fill="#6fd729"/>
+  <rect x="25" y="28" width="5" height="4" fill="#6fd729"/>
+</svg>

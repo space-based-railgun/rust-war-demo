@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <!-- 空投艇：旋翼运输艇 -->
+  <rect x="12" y="13" width="24" height="3" fill="#556066"/>
+  <rect x="22" y="16" width="4" height="4" fill="#2b3036"/>
+  <path d="M8,26 h32 v8 h-8 l-4,5 h-8 l-4,-5 h-8 z" fill="#33383d" stroke="#14161a"/>
+  <rect x="8" y="26" width="32" height="3" fill="#4a5056"/>
+  <rect x="21" y="29" width="7" height="3" fill="#6fd729"/>
+  <rect x="4" y="22" width="7" height="4" fill="#4a5056"/>
+  <rect x="37" y="22" width="7" height="4" fill="#4a5056"/>
+  <rect x="14" y="39" width="4" height="4" fill="#22262a"/>
+  <rect x="30" y="39" width="4" height="4" fill="#22262a"/>
+</svg>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>铁锈纪元 · 计划战争</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css?v=16">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark">RW</div>
+      <div class="brand-text">
+        <h1>铁锈纪元</h1>
+        <span>IRON ANVIL FEDERATION · PVE</span>
+      </div>
+    </div>
+    <div class="res-row" id="res-row"></div>
+    <div class="mp-chip" title="可用人力 / 上限，每月自然补充，征兵法案影响上限与产出">
+      <span class="mp-ic">人</span>
+      <span class="mp-body">
+        <b id="mp-val">0</b><i id="mp-cap">/ 0</i>
+        <em id="mp-net">+0</em>
+      </span>
+    </div>
+    <div class="clock">
+      <div class="day-box">
+        <span class="day-label">战役时间</span>
+        <span class="day-num" id="clock-day">第 1 年 1 月</span>
+        <span class="day-sub" id="clock-sub">已暂停</span>
+      </div>
+      <div class="speed-ctl" id="speed-ctl">
+        <button type="button" data-speed="0" title="暂停 (空格)">❚❚</button>
+        <button type="button" data-speed="1" class="on">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="4">4×</button>
+      </div>
+      <button type="button" class="btn-ghost help-btn audio-btn" id="music-btn" title="音乐开/关">音乐</button>
+      <button type="button" class="btn-ghost help-btn audio-btn" id="sfx-btn" title="音效开/关">音效</button>
+      <button type="button" class="btn-ghost help-btn" id="save-btn" title="保存 / 读取 / 删除存档">存档</button>
+      <button type="button" class="btn-ghost help-btn" id="endgame-btn" title="结束当前战役并进入结算">结束</button>
+      <button type="button" class="btn-ghost help-btn" id="tour-btn">教程</button>
+      <button type="button" class="btn-ghost help-btn" id="help-btn">规则</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="map-col">
+    <section id="map-stage">
+      <svg id="map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-label="省份地图"></svg>
+      <div id="map-plate">
+        <span class="mp-flag"></span>
+        <div class="mp-text">
+          <b>铁砧联邦</b>
+          <span>IRON ANVIL FEDERATION</span>
+        </div>
+      </div>
+      <div id="map-modes">
+        <button type="button" data-mapmode="political" class="on">政治地图</button>
+        <button type="button" data-mapmode="terrain">地形地图</button>
+      </div>
+      <div id="map-zoom">
+        <button type="button" data-zoom="in" title="放大">＋</button>
+        <button type="button" data-zoom="out" title="缩小">－</button>
+        <button type="button" data-zoom="reset" title="适应窗口（双击地图亦可）">适</button>
+      </div>
+      <div id="map-hint" class="hidden"></div>
+      <div id="map-tip" class="hidden"></div>
+      <div id="map-legend">
+        <span class="lg"><i style="background:#4fc3f7"></i>铁砧联邦</span>
+        <span class="lg"><i style="background:#ff6b5e"></i>赤锈军团</span>
+        <span class="lg"><i style="background:#b98bff"></i>暮紫同盟</span>
+        <span class="lg"><i style="background:#8b97a8"></i>中立区</span>
+        <span class="lg"><i style="background:#7dff9d"></i>腐化蜂群</span>
+      </div>
+    </section>
+
+    <footer id="logbar">
+      <div class="log-head"><span>作战日志</span><i></i></div>
+      <div id="logfeed"></div>
+    </footer>
+    </div>
+
+    <aside id="sidebar">
+      <button type="button" id="sb-toggle" title="折叠侧栏">收起</button>
+      <nav id="tabs">
+        <button type="button" data-tab="province" class="on">省份</button>
+        <button type="button" data-tab="army">编制</button>
+        <button type="button" data-tab="tech">科技</button>
+        <button type="button" data-tab="focus">国策</button>
+        <button type="button" data-tab="diplo">外交</button>
+        <button type="button" data-tab="report">战报</button>
+      </nav>
+      <div id="panel"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="toasts"></div>
+<div id="tech-tip" class="hidden"></div>
+<div id="modal-root" class="hidden"></div>
+
+<div id="tour" class="hidden">
+  <div class="tour-hole"></div>
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-stepno"></span>
+      <button type="button" class="tour-x" data-tact="skip" title="跳过教程">✕</button>
+    </div>
+    <h4 class="tour-title"></h4>
+    <p class="tour-text"></p>
+    <div class="tour-foot">
+      <button type="button" class="tour-btn" data-tact="prev">上一步</button>
+      <div class="tour-dots"></div>
+      <button type="button" class="tour-btn primary" data-tact="next">下一步</button>
+    </div>
+  </div>
+</div>
+
+<div id="rotate-gate" class="hidden">
+  <div class="rotate-card">
+    <div class="rotate-icon">↻</div>
+    <h3>请横屏游玩</h3>
+    <p>战场需要横向空间。点击下方按钮自动切换到横屏。</p>
+    <button type="button" id="rotate-btn" class="btn-primary">自动横屏</button>
+    <p class="rotate-hint">如果没有反应，请直接把手机横过来。</p>
+  </div>
+</div>
+
+<div id="start-screen">
+  <div class="start-bg"></div>
+  <div class="start-inner">
+    <div class="start-kicker">RUSTED WORLD · GRAND STRATEGY DEMO</div>
+    <h1>铁锈纪元<span>计划战争</span></h1>
+    <p class="start-lead" id="start-lead"></p>
+    <div class="start-main">
+      <div class="start-setup">
+        <div class="setup-bar">
+          <div class="diff-pick" id="diff-pick">
+            <span>难度</span>
+            <button type="button" data-diff="easy">休闲</button>
+            <button type="button" data-diff="normal" class="on">标准</button>
+            <button type="button" data-diff="hard">硬核</button>
+          </div>
+          <span class="setup-tip">开局暂停 · 先用「省份 / 编制」熟悉局势</span>
+        </div>
+        <div class="cmd-pick" id="nation-pick">
+          <span>国家（四选一，其余三家由 AI 控制）</span>
+          <div class="cmd-cards nation-cards" id="nation-cards"></div>
+        </div>
+        <div class="cmd-pick" id="cmd-pick">
+          <span>指挥官（四选一）</span>
+          <div class="cmd-cards" id="cmd-cards"></div>
+        </div>
+        <div class="start-actions">
+          <button type="button" id="start-btn" class="btn-primary">开始战役</button>
+          <button type="button" id="start-load-btn" class="btn btn-ghost" title="从本地存档继续战役">读取存档</button>
+        </div>
+      </div>
+      <aside class="start-aside">
+        <div class="aside-title">作战纲要</div>
+        <div class="start-col">
+          <h3>计划式推进</h3>
+          <p>圈选目标省份、投入编制、确认计划。时间持续流动，前线自动推演，你只负责战略取舍。</p>
+        </div>
+        <div class="start-col">
+          <h3>三军独立</h3>
+          <p>陆、海、空编制互不混编。海军依赖港口，空军依赖机场，行动范围受基地航程限制。</p>
+        </div>
+        <div class="start-col">
+          <h3>克制与取舍</h3>
+          <p>防空克飞行器、反甲克重甲、鱼雷克舰船。三条科技线互斥节点，不可能全部点满。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div id="end-screen" class="hidden">
+  <div class="end-card">
+    <div class="end-kicker" id="end-kicker">CAMPAIGN COMPLETE</div>
+    <h2 id="end-title">征服胜利</h2>
+    <p id="end-desc"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="end-actions">
+      <button type="button" class="btn-primary" id="restart-btn">再打一局（同设置）</button>
+      <button type="button" class="btn" id="end-load-btn">读取存档</button>
+      <button type="button" class="btn btn-ghost" id="end-home-btn">返回开始界面</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js?v=16"></script>
+<script src="js/mapdata.js?v=16"></script>
+<script src="js/engine.js?v=16"></script>
+<script src="js/audio.js?v=16"></script>
+<script src="js/ui.js?v=16"></script>
+</body>
+</html>
