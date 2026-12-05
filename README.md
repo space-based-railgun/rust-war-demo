@@ -2,7 +2,7 @@
 
 纯静态 PVE 大战略游戏 Demo：不操控单位，只下达省份作战计划。
 
-在线试玩：https://37lwouzcdgn6ztnmpgk.traesite.cn
+在线试玩：https://tiexiuzhanzhengjihuaban.traesite.cn
 
 ## 玩法
 
