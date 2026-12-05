@@ -1987,6 +1987,8 @@
         const def = BUILDINGS[b.type];
         up.metal += 0.5;
         up.energy += 1.0;                       // 每座建筑都要耗电
+        up.silicon += 0.15;                     // 电子设备维护
+        up.oil += 0.25;                         // 机械与发电机燃油
         const eff = def && def.eff ? def.eff : null;
         const yld = def && def.yld ? def.yld : null;
         if ((eff && (eff.production || eff.research)) || (yld && yld.silicon)) up.silicon += 0.5;
@@ -1999,10 +2001,14 @@
       up.metal += f.maxHp * 0.0031 * ratio;
       up.energy += f.maxHp * 0.0002 * ratio;    // 部队日常用电
       up.silicon += f.maxHp * 0.0004 * ratio;   // 电子元件消耗
-      if (f.domain === 'air') up.oil += f.maxHp * 0.0012 * ratio;
-      else if (f.domain === 'sea') up.oil += f.maxHp * 0.0009 * ratio;
-      else up.oil += f.maxHp * 0.0002 * ratio;
+      if (f.domain === 'air') up.oil += f.maxHp * 0.0016 * ratio;
+      else if (f.domain === 'sea') up.oil += f.maxHp * 0.0012 * ratio;
+      else up.oil += f.maxHp * 0.0003 * ratio;
     });
+
+    // 硅晶 / 油料超过安全库存的部分每月 6% 仓储损耗，避免只涨不落
+    up.silicon += Math.max(0, (S.res.silicon || 0) - 200) * 0.06;
+    up.oil += Math.max(0, (S.res.oil || 0) - 200) * 0.06;
 
     const oilMod = 1 + mods.oilUpkeep;
     up.oil *= oilMod;

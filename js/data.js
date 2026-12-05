@@ -292,16 +292,16 @@ window.RW = window.RW || {};
 
   /* ---------------- 建筑 ---------------- */
   RW.BUILDINGS = {
-    smelter:  { name: '冶炼厂', glyph: '熔', cost: { metal: 85, energy: 25 },    days: 3, yld: { metal: 18 },  desc: '+18 金属/日 · 耗电' },
-    power:    { name: '发电站', glyph: '电', cost: { metal: 70, energy: 20, silicon: 20 },  days: 3, yld: { energy: 14 }, desc: '+14 能源/日' },
-    fab:      { name: '芯片厂', glyph: '芯', cost: { metal: 95, energy: 30, silicon: 25 },    days: 4, yld: { silicon: 6 },desc: '+6 硅晶/日' },
-    derrick:  { name: '炼油厂', glyph: '油', cost: { metal: 100, energy: 30 },   days: 4, yld: { oil: 10 },   desc: '+10 油料/日 · 耗电' },
+    smelter:  { name: '冶炼厂', glyph: '熔', cost: { metal: 85, energy: 25 },    days: 3, yld: { metal: 18 },  desc: '+18 金属/月 · 耗电' },
+    power:    { name: '发电站', glyph: '电', cost: { metal: 70, energy: 20, silicon: 20 },  days: 3, yld: { energy: 14 }, desc: '+14 能源/月' },
+    fab:      { name: '芯片厂', glyph: '芯', cost: { metal: 95, energy: 30, silicon: 25 },    days: 4, yld: { silicon: 6 },desc: '+6 硅晶/月' },
+    derrick:  { name: '炼油厂', glyph: '油', cost: { metal: 100, energy: 30 },   days: 4, yld: { oil: 10 },   desc: '+10 油料/月 · 耗电' },
     factory:  { name: '军工厂', glyph: '厂', cost: { metal: 125, energy: 45, silicon: 15 },    days: 4, eff: { production: 1, capacity: 1 }, desc: '可生产陆军编制，容量 +1' },
     fort:     { name: '要塞',   glyph: '堡', cost: { metal: 80, energy: 25 },    days: 3, eff: { defense: 16 }, desc: '省份防御 +16 · 耗电' },
     port:     { name: '港口',   glyph: '港', cost: { metal: 95, energy: 35 },    days: 3, eff: { port: 1 }, coastal: true, desc: '海军基地 +1（仅沿海）' },
     airbase:  { name: '机场',   glyph: '场', cost: { metal: 100, energy: 25, silicon: 30 },   days: 4, eff: { airbase: 1 }, desc: '空军基地 +1' },
     lab:      { name: '实验室', glyph: '研', cost: { metal: 140, energy: 70, silicon: 50 }, days: 5, eff: { research: 0.25 }, desc: '研究速度 +25%' },
-    admin:    { name: '后勤中心', glyph: '勤', cost: { metal: 90, energy: 30 },  days: 3, eff: { capacity: 2 }, yld: { energy: 1.5 }, desc: '容量 +2，+1.5 能源/日' },
+    admin:    { name: '后勤中心', glyph: '勤', cost: { metal: 90, energy: 30 },  days: 3, eff: { capacity: 2 }, yld: { energy: 1.5 }, desc: '容量 +2，+1.5 能源/月' },
     road:     { name: '公路',   glyph: '路', cost: { metal: 45, energy: 15 },    days: 2, eff: { infra: 1 }, desc: '交通 +1：经由此省行军更快，增援更及时' },
     rail:     { name: '铁路',   glyph: '轨', cost: { metal: 100, energy: 40 },    days: 3, eff: { infra: 2 }, desc: '交通 +2：大幅提升行军速度与兵力投送' }
   };
@@ -315,10 +315,10 @@ window.RW = window.RW || {};
   RW.NATION_SKIN = {
     swarm: {
       buildings: {
-        smelter: { name: '腐化消化池', glyph: '胞', desc: '+18 金属/日 · 吞噬残骸' },
-        power:   { name: '生物电囊',   glyph: '囊', desc: '+14 能源/日' },
-        fab:     { name: '神经节',     glyph: '节', desc: '+6 硅晶/日' },
-        derrick: { name: '油腺',       glyph: '腺', desc: '+10 油料/日' },
+        smelter: { name: '腐化消化池', glyph: '胞', desc: '+18 金属/月 · 吞噬残骸' },
+        power:   { name: '生物电囊',   glyph: '囊', desc: '+14 能源/月' },
+        fab:     { name: '神经节',     glyph: '节', desc: '+6 硅晶/月' },
+        derrick: { name: '油腺',       glyph: '腺', desc: '+10 油料/月' },
         factory: { name: '孵卵巢',     glyph: '卵', desc: '可孵化陆军编制，容量 +1' },
         fort:    { name: '甲壳壁垒',   glyph: '壳', desc: '省份防御 +16' },
         port:    { name: '潮汐巢口',   glyph: '潮', desc: '海军巢穴 +1（仅沿海）' },

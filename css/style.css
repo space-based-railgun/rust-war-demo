@@ -1695,17 +1695,24 @@ html { zoom: var(--ui-zoom); }
   .brand-mark { width: 26px; height: 26px; font-size: 11px; }
   .brand-text h1 { font-size: 13px; letter-spacing: 1px; }
   .brand-text span { display: none; }
-  .res-row { gap: 4px; }
-  .res-chip { min-width: 0; padding: 2px 5px; gap: 4px; }
-  .res-icon { display: none; }
-  .res-val { font-size: 11px; }
-  .res-net { display: none; }
+  .res-row { gap: 2px; }
+  .res-chip {
+    display: grid; grid-template-columns: 13px auto; column-gap: 3px;
+    padding: 1px 4px; min-width: 0; align-items: center;
+  }
+  .res-icon {
+    display: grid; grid-column: 1; grid-row: 1 / span 2;
+    width: 13px; height: 13px; font-size: 8px; line-height: 1;
+  }
+  .res-val { grid-column: 2; grid-row: 1; font-size: 11px; line-height: 1.1; }
+  .res-net { display: block; grid-column: 2; grid-row: 2; font-size: 8.5px; line-height: 1.1; margin: 0; text-align: right; }
   .mp-chip { min-width: 0; padding: 2px 5px; gap: 4px; }
+  .mp-chip .mp-ic { display: none; }
   .mp-body em { display: none; }
   .clock { gap: 5px; flex-wrap: nowrap; }
   .day-label, .day-sub { display: none; }
   .day-num { font-size: 12px; }
-  .speed-ctl button, .help-btn { padding: 4px 6px; font-size: 10px; }
+  .speed-ctl button, .help-btn { padding: 3px 4px; font-size: 10px; }
   #music-btn, #sfx-btn, #tour-btn { display: none; }
   #sb-toggle { display: none; }
 
